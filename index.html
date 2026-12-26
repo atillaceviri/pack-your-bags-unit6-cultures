@@ -1226,6 +1226,9 @@
         <button class="tb-btn" style="min-height:26px;padding:0 7px;font-size:11px;" data-action="toggle-sidebar">✕</button>
       </div>
       <div id="tocList"></div>
+      <div style="margin-top:10px;padding-top:10px;border-top:2px dashed #fde68a;">
+        <button class="btn btn-soft btn-sm" style="width:100%;" data-action="reset-all" title="Tüm sayfalardaki etkinlik cevaplarını sıfırla">↺ Tüm Üniteyi Sıfırla</button>
+      </div>
     </aside>
 
     <main class="main-stage">
@@ -1259,7 +1262,10 @@
       <!-- BOTTOM NAVIGATION -->
       <nav class="bottom-nav">
         <button id="prevBtn" class="btn btn-soft" data-action="prev-page">← Önceki Sayfa</button>
-        <div id="footerLbl" style="font-weight:900;color:#475569;font-size:14px;text-align:center;"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+          <div id="footerLbl" style="font-weight:900;color:#475569;font-size:14px;text-align:center;"></div>
+          <button id="resetPageBtn" class="btn btn-soft btn-sm" data-action="reset-page" title="Bu sayfadaki tüm etkinlikleri başa al">↺ Bu Sayfayı Sıfırla</button>
+        </div>
         <button id="nextBtn" class="btn btn-primary" data-action="next-page">Sonraki Sayfa →</button>
       </nav>
     </main>
@@ -1275,6 +1281,7 @@
     <button class="tb-btn" data-action="zoom-in">A+</button>
     <button class="tb-btn amber" data-action="toggle-wb">✏️ Kalem</button>
     <button class="tb-btn teal" data-action="fs-pdf-cycle">📄 PDF</button>
+    <button class="tb-btn" data-action="reset-page" title="Bu Sayfayı Sıfırla">↺ Sıfırla</button>
     <button class="tb-btn danger" data-action="toggle-fs">✕ Tam Ekrandan Çık</button>
   </div>
 
@@ -2569,7 +2576,10 @@
               return '<button class="pill-choice' + cls + '" data-action="set-tf" data-key="' + key + '" data-val="' + esc(o) + '">' + esc(o) + '</button>';
             }).join('') + it.post + '</div>';
         }).join('');
-        html += '<button class="btn btn-ok btn-sm" data-action="check-pills" data-prefix="' + prefix + '">✅ Kontrol Et</button>';
+        html += '<div class="tb-group" style="margin-top:8px;">'
+          + '<button class="btn btn-ok btn-sm" data-action="check-pills" data-prefix="' + prefix + '">✅ Kontrol Et</button>'
+          + '<button class="btn btn-soft btn-sm" data-action="reset-prefix" data-prefix="' + prefix + '">↺ Sıfırla</button>'
+          + '</div>';
         return html;
       }
 
@@ -2588,7 +2598,10 @@
             + '<input class="gap-in' + cls + '" style="width:' + (it.wide ? '260px' : '115px') + ';" data-bind="' + key + '" value="' + esc(val) + '" />'
             + it.post + '</span>' + (it.post.indexOf('and') === -1 ? '<br>' : '');
         }).join('');
-        html += '<div style="margin-top:6px;"><button class="btn btn-ok btn-sm" data-action="check-gaps" data-prefix="' + prefix + '">✅ Kontrol Et</button></div>';
+        html += '<div class="tb-group" style="margin-top:8px;">'
+          + '<button class="btn btn-ok btn-sm" data-action="check-gaps" data-prefix="' + prefix + '">✅ Kontrol Et</button>'
+          + '<button class="btn btn-soft btn-sm" data-action="reset-prefix" data-prefix="' + prefix + '">↺ Sıfırla</button>'
+          + '</div>';
         return html;
       }
 
@@ -2642,7 +2655,8 @@
               }).join('') + '</div>'
               + '<div class="card"><div class="sec-title">❓ Which fact surprised you most? Tell your partner why.</div>'
               + '<label style="font-weight:800;font-size:0.9em;">Write one more fact about a festival you know:</label>'
-              + '<textarea class="gap-area" style="margin-top:6px;" data-bind="p2_fact" placeholder="Write your festival fact here...">' + esc(ans('p2_fact')) + '</textarea></div>';
+              + '<textarea class="gap-area" style="margin-top:6px;" data-bind="p2_fact" placeholder="Write your festival fact here...">' + esc(ans('p2_fact')) + '</textarea>'
+              + '<div class="tb-group" style="margin-top:8px;"><button class="btn btn-soft btn-sm" data-action="reset-prefix" data-prefix="p2_fact">↺ Sıfırla</button></div></div>';
 
           case 3:
             var objs = [
@@ -2690,10 +2704,12 @@
               + CLOTHES_WORDS.map(renderVocabCard).join('') + '</div></div>'
               + '<div class="card"><div class="sec-title"><span class="sec-letter">A</span> Describe the picture. Use two colour words.</div>'
               + '<p>The first child is wearing a <input class="gap-in" style="width:140px;" data-bind="p4_a1" value="' + esc(ans('p4_a1')) + '" placeholder="white shirt" /> and a <input class="gap-in" style="width:140px;" data-bind="p4_a2" value="' + esc(ans('p4_a2')) + '" placeholder="blue skirt" />.</p>'
-              + '<p>The last child is wearing a <input class="gap-in" style="width:140px;" data-bind="p4_a3" value="' + esc(ans('p4_a3')) + '" placeholder="red scarf" /> and a <input class="gap-in" style="width:140px;" data-bind="p4_a4" value="' + esc(ans('p4_a4')) + '" placeholder="black dress" />.</p></div>'
+              + '<p>The last child is wearing a <input class="gap-in" style="width:140px;" data-bind="p4_a3" value="' + esc(ans('p4_a3')) + '" placeholder="red scarf" /> and a <input class="gap-in" style="width:140px;" data-bind="p4_a4" value="' + esc(ans('p4_a4')) + '" placeholder="black dress" />.</p>'
+              + '<div class="tb-group" style="margin-top:8px;"><button class="btn btn-soft btn-sm" data-action="reset-prefix" data-prefix="p4_a">↺ Sıfırla</button></div></div>'
               + '<div class="card"><div class="sec-title"><span class="sec-letter">B</span> Pair work: What do you wear for your favourite festival?</div>'
               + '<p>For <input class="gap-in" style="width:140px;" data-bind="p4_b1" value="' + esc(ans('p4_b1')) + '" placeholder="Eid / Holi..." />, I usually wear a <input class="gap-in" style="width:160px;" data-bind="p4_b2" value="' + esc(ans('p4_b2')) + '" placeholder="new dress / shirt..." />.</p>'
-              + '<p>Today I am wearing <input class="gap-in" style="width:220px;" data-bind="p4_b3" value="' + esc(ans('p4_b3')) + '" placeholder="a blue jacket and trousers" />.</p></div>';
+              + '<p>Today I am wearing <input class="gap-in" style="width:220px;" data-bind="p4_b3" value="' + esc(ans('p4_b3')) + '" placeholder="a blue jacket and trousers" />.</p>'
+              + '<div class="tb-group" style="margin-top:8px;"><button class="btn btn-soft btn-sm" data-action="reset-prefix" data-prefix="p4_b">↺ Sıfırla</button></div></div>';
 
           case 5:
             return '<div class="page-header"><div><span class="badge">READING &amp; WRITING • INDIA • PAGE 5</span><h1 class="page-title">Holi in India</h1><p class="subtitle">Before you read: What happens at a colour festival? • Coloured words: Present Simple</p></div></div>'
@@ -2721,7 +2737,7 @@
               + '<p>1. When do people celebrate Holi?<br><input class="gap-in" style="width:100%;" data-bind="p5_b1" value="' + esc(ans('p5_b1')) + '" placeholder="Every year in March..." /></p>'
               + '<p>2. What do children usually use?<br><input class="gap-in" style="width:100%;" data-bind="p5_b2" value="' + esc(ans('p5_b2')) + '" placeholder="Water guns..." /></p>'
               + "<p>3. What does the writer's aunt make?<br><input class=\"gap-in\" style=\"width:100%;\" data-bind=\"p5_b3\" value=\"" + esc(ans('p5_b3')) + '" placeholder="Gujiya..." /></p>'
-              + '<button class="btn btn-soft btn-sm" data-action="toggle-el" data-target="p5_b_mod">💡 Örnek Cevapları Göster</button>'
+              + '<div class="tb-group"><button class="btn btn-soft btn-sm" data-action="toggle-el" data-target="p5_b_mod">💡 Örnek Cevapları Göster</button><button class="btn btn-soft btn-sm" data-action="reset-prefix" data-prefix="p5_b">↺ Sıfırla</button></div>'
               + '<div id="p5_b_mod" style="display:none;margin-top:8px;padding:10px;background:#fef9c3;border-radius:12px;font-size:0.9em;">1. Every year in March. • 2. Water guns. • 3. Gujiya, a sweet pastry with milk and nuts.</div></div>'
               + '<div class="card"><div class="sec-title"><span class="sec-letter">C</span> Circle the correct verb.</div>'
               + renderPillQuiz('p5c', [
@@ -2757,7 +2773,7 @@
               + '<p>1. What do the dancers wear?<br><input class="gap-in" style="width:100%;" data-bind="p6_b1" value="' + esc(ans('p6_b1')) + '" /></p>'
               + '<p>2. What do visitors buy at the market?<br><input class="gap-in" style="width:100%;" data-bind="p6_b2" value="' + esc(ans('p6_b2')) + '" /></p>'
               + '<p>3. What is tejate made from?<br><input class="gap-in" style="width:100%;" data-bind="p6_b3" value="' + esc(ans('p6_b3')) + '" /></p>'
-              + '<button class="btn btn-soft btn-sm" data-action="toggle-el" data-target="p6_b_mod">💡 Örnek Cevapları Göster</button>'
+              + '<div class="tb-group"><button class="btn btn-soft btn-sm" data-action="toggle-el" data-target="p6_b_mod">💡 Örnek Cevapları Göster</button><button class="btn btn-soft btn-sm" data-action="reset-prefix" data-prefix="p6_b">↺ Sıfırla</button></div>'
               + '<div id="p6_b_mod" style="display:none;margin-top:8px;padding:10px;background:#fef9c3;border-radius:12px;font-size:0.9em;">1. Colourful dresses with beautiful flowers. • 2. Tlayudas. • 3. Corn and cacao.</div></div>'
               + '<div class="card"><div class="sec-title"><span class="sec-letter">C</span> Write some, any, much or many. (Kelimelere tıklayarak yerleştirebilirsiniz)</div>'
               + renderWordBank(['some', 'any', 'much', 'many'])
@@ -2793,7 +2809,7 @@
               + '<p>1. Why do families clean the house before the festival?<br><input class="gap-in" style="width:100%;" data-bind="p7_b1" value="' + esc(ans('p7_b1')) + '" /></p>'
               + '<p>2. What colour are the decorations? Why?<br><input class="gap-in" style="width:100%;" data-bind="p7_b2" value="' + esc(ans('p7_b2')) + '" /></p>'
               + '<p>3. What can people see in the streets?<br><input class="gap-in" style="width:100%;" data-bind="p7_b3" value="' + esc(ans('p7_b3')) + '" /></p>'
-              + '<button class="btn btn-soft btn-sm" data-action="toggle-el" data-target="p7_b_mod">💡 Örnek Cevapları Göster</button>'
+              + '<div class="tb-group"><button class="btn btn-soft btn-sm" data-action="toggle-el" data-target="p7_b_mod">💡 Örnek Cevapları Göster</button><button class="btn btn-soft btn-sm" data-action="reset-prefix" data-prefix="p7_b">↺ Sıfırla</button></div>'
               + '<div id="p7_b_mod" style="display:none;margin-top:8px;padding:10px;background:#fef9c3;border-radius:12px;font-size:0.9em;">1. Because they want to sweep away bad luck. • 2. Red, because red is a lucky colour. • 3. Dragon dances and lanterns.</div></div>'
               + '<div class="card"><div class="sec-title"><span class="sec-letter">C</span> Write always, usually, sometimes or never.</div>'
               + renderWordBank(['always', 'usually', 'sometimes', 'never'])
@@ -2830,7 +2846,7 @@
               + '<p>1. What time is it?<br><input class="gap-in" style="width:100%;" data-bind="p8_b1" value="' + esc(ans('p8_b1')) + '" /></p>'
               + '<p>2. Who is making the coffee?<br><input class="gap-in" style="width:100%;" data-bind="p8_b2" value="' + esc(ans('p8_b2')) + '" /></p>'
               + '<p>3. What is Grandpa giving the children?<br><input class="gap-in" style="width:100%;" data-bind="p8_b3" value="' + esc(ans('p8_b3')) + '" /></p>'
-              + '<button class="btn btn-soft btn-sm" data-action="toggle-el" data-target="p8_b_mod">💡 Örnek Cevapları Göster</button>'
+              + '<div class="tb-group"><button class="btn btn-soft btn-sm" data-action="toggle-el" data-target="p8_b_mod">💡 Örnek Cevapları Göster</button><button class="btn btn-soft btn-sm" data-action="reset-prefix" data-prefix="p8_b">↺ Sıfırla</button></div>'
               + "<div id=\"p8_b_mod\" style=\"display:none;margin-top:8px;padding:10px;background:#fef9c3;border-radius:12px;font-size:0.9em;\">1. It is nine o'clock in the morning. • 2. Grandma. • 3. Some pocket money.</div></div>"
               + '<div class="card"><div class="sec-title"><span class="sec-letter">C</span> Write the Present Continuous.</div>'
               + renderGapQuiz('p8c', [
@@ -2870,6 +2886,7 @@
               + '<div class="tb-group" style="margin-bottom:8px;">'
               + '<span id="pcWordCount" class="badge">Kelime Sayısı: ' + wc + '</span>'
               + '<button class="btn btn-primary btn-sm" data-action="speak-postcard">🔊 Kartpostalı Oku</button>'
+              + '<button class="btn btn-soft btn-sm" data-action="reset-prefix" data-prefix="p9_pc">↺ Sıfırla</button>'
               + '</div>'
               + '<textarea id="pcTextarea" class="gap-area" style="min-height:110px;" data-bind="p9_pc">' + esc(pcText) + '</textarea></div>';
 
@@ -2919,7 +2936,7 @@
                     return '<td style="' + bg + '"><button class="tf-btn' + (isSel ? ' selected' : '') + '" data-action="set-tf" data-key="p11_a_' + pid + '" data-val="' + f + '">' + (isSel ? '✓' : '') + '</button></td>';
                   }).join('') + '</tr>';
               }).join('') + '</tbody></table></div>'
-              + '<div class="tb-group" style="margin-top:10px;"><button class="btn btn-ok btn-sm" data-action="check-p11a">✅ Kontrol Et</button></div></div>'
+              + '<div class="tb-group" style="margin-top:10px;"><button class="btn btn-ok btn-sm" data-action="check-p11a">✅ Kontrol Et</button><button class="btn btn-soft btn-sm" data-action="reset-prefix" data-prefix="p11_a_" data-chk="p11a">↺ Sıfırla</button></div></div>'
               + '<div class="card"><div class="sec-title"><span class="sec-letter">B</span> Listen again. Complete the sentences.</div>'
               + renderGapQuiz('p11b', [
                 { pre: "1. Priya's favourite colour at Holi is ", post: '.', a: 'pink' },
@@ -3053,7 +3070,7 @@
                   + '<button class="tf-btn' + (val === 'j' ? ' selected' : '') + '" data-action="set-tf" data-key="' + key + '" data-val="j">j</button>'
                   + '</div></div>';
               }).join('') + '</div>'
-              + '<div style="margin-top:10px;"><button class="btn btn-ok btn-sm" data-action="check-p16b">✅ Kontrol Et</button></div></div>';
+              + '<div class="tb-group" style="margin-top:10px;"><button class="btn btn-ok btn-sm" data-action="check-p16b">✅ Kontrol Et</button><button class="btn btn-soft btn-sm" data-action="reset-prefix" data-prefix="p16b">↺ Sıfırla</button></div></div>';
 
           case 17:
             var must = [
@@ -3101,7 +3118,7 @@
                 return '<tr><td style="text-align:left;font-weight:700;">' + c + '</td>'
                   + '<td><button class="tf-btn' + (v === 'Y' ? ' selected' : '') + '" data-action="set-tf" data-key="p18_can_' + i + '" data-val="Y">✓</button></td>'
                   + '<td><button class="tf-btn' + (v === 'N' ? ' selected' : '') + '" data-action="set-tf" data-key="p18_can_' + i + '" data-val="N">•</button></td></tr>';
-              }).join('') + '</tbody></table></div></div>'
+              }).join('') + '</tbody></table></div><div class="tb-group" style="margin-top:10px;"><button class="btn btn-soft btn-sm" data-action="reset-prefix" data-prefix="p18_can_">↺ Tabloyu Sıfırla</button></div></div>'
               + '<div class="card tinted"><div class="sec-title">⚡ QUICK QUIZ</div>'
               + renderGapQuiz('p18q', [
                 { pre: '1. Holi is celebrated in ', post: ' (India / Mexico / Türkiye).', a: 'india' },
@@ -3184,8 +3201,33 @@
         }).join('');
       }
 
-      function renderPage() {
-        stopSpeech();
+      var PAGE_RESET_MAP = {
+        2:  { ans: ['p2_'], chk: [] },
+        3:  { ans: ['p3_'], chk: [] },
+        4:  { ans: ['p4_'], chk: [] },
+        5:  { ans: ['p5_', 'p5c_'], chk: ['p5_tf', 'p5c'] },
+        6:  { ans: ['p6_', 'p6c_'], chk: ['p6_tf', 'p6c'] },
+        7:  { ans: ['p7_', 'p7c_'], chk: ['p7_tf', 'p7c'] },
+        8:  { ans: ['p8_', 'p8c_'], chk: ['p8_tf', 'p8c'] },
+        9:  { ans: ['p9_'], chk: ['p9_in', 'p9_mx', 'p9_cn', 'p9_tr'] },
+        11: { ans: ['p11_a_', 'p11b_'], chk: ['p11a', 'p11b'] },
+        12: { ans: ['p12_'], chk: [] },
+        13: { ans: ['p13_'], chk: [] },
+        14: { ans: ['p14q_'], chk: ['p14q'] },
+        15: { ans: ['p15a_'], chk: ['p15a'] },
+        16: { ans: ['p16b_'], chk: ['p16b'] },
+        17: { ans: ['p17_'], chk: [] },
+        18: { ans: ['p18_can_', 'p18q_'], chk: ['p18q'] },
+        19: { ans: [], chk: [], mem: true }
+      };
+
+      function renderPage(scrollToTop) {
+        var shouldScroll = !!scrollToTop;
+        var prevWinY = window.scrollY || window.pageYOffset || 0;
+        var sh = document.querySelector('.shell');
+        var prevShellY = sh ? sh.scrollTop : 0;
+
+        if (shouldScroll) stopSpeech();
         var pg = PAGES[state.page] || PAGES[0];
         document.body.setAttribute('data-theme', pg.theme);
         document.body.classList.toggle('hide-tr', !state.showTr);
@@ -3194,15 +3236,21 @@
         document.getElementById('prevBtn').disabled = state.page === 0;
         document.getElementById('nextBtn').disabled = state.page === PAGES.length - 1;
         document.getElementById('starBadge').textContent = '⭐ ' + (state.stars || 0);
+        var rpBtn = document.getElementById('resetPageBtn');
+        if (rpBtn) rpBtn.style.display = PAGE_RESET_MAP[pg.id] ? '' : 'none';
         renderTOC();
 
         if (pg.id === 19) initMemGame();
         if (pdfState.doc && pdfState.mode !== 'off') {
           renderPdfPage((pg.pdf || 1) + pdfState.offset);
         }
-        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
-        var sh = document.querySelector('.shell');
-        if (sh) { try { sh.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { sh.scrollTop = 0; } }
+        if (shouldScroll) {
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+          if (sh) { try { sh.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { sh.scrollTop = 0; } }
+        } else {
+          window.scrollTo(0, prevWinY);
+          if (sh) sh.scrollTop = prevShellY;
+        }
       }
 
       function syncSidebarBackdrop() {
@@ -3215,6 +3263,7 @@
 
       function goPage(n) {
         n = Math.max(0, Math.min(PAGES.length - 1, Number(n)));
+        var changed = (state.page !== n);
         state.page = n;
         saveState();
         if (window.innerWidth <= 1120) {
@@ -3222,7 +3271,7 @@
           if (sb) sb.classList.add('collapsed');
           syncSidebarBackdrop();
         }
-        renderPage();
+        renderPage(changed);
       }
 
       function renderAudioModal() {
@@ -3503,11 +3552,41 @@
             break;
           }
           case 'reset-prefix': {
-            var rp = el.getAttribute('data-prefix');
-            delete state.checked[rp];
-            Object.keys(state.answers).forEach(function (k) { if (k.indexOf(rp) === 0) delete state.answers[k]; });
+            var rp = el.getAttribute('data-prefix') || '';
+            var rchk = el.getAttribute('data-chk') || rp;
+            if (rchk) delete state.checked[rchk];
+            if (rp) {
+              delete state.checked[rp];
+              Object.keys(state.answers).forEach(function (k) { if (k.indexOf(rp) === 0) delete state.answers[k]; });
+            }
             saveState();
-            renderPage();
+            renderPage(false);
+            showToast('↺ Etkinlik sıfırlandı!');
+            break;
+          }
+          case 'reset-page': {
+            var cfg = PAGE_RESET_MAP[state.page];
+            if (!cfg) { showToast('Bu sayfada sıfırlanacak etkinlik yok.'); break; }
+            (cfg.chk || []).forEach(function (ck) { delete state.checked[ck]; });
+            (cfg.ans || []).forEach(function (ap) {
+              Object.keys(state.answers).forEach(function (k) { if (k.indexOf(ap) === 0) delete state.answers[k]; });
+            });
+            delete state.donePages[state.page];
+            saveState();
+            renderPage(false);
+            if (cfg.mem) initMemGame();
+            showToast('↺ Bu sayfadaki tüm etkinlikler sıfırlandı!');
+            break;
+          }
+          case 'reset-all': {
+            if (!window.confirm('Tüm sayfalardaki etkinlik cevapları ve yıldızlar sıfırlansın mı?')) break;
+            state.answers = {};
+            state.checked = {};
+            state.donePages = {};
+            state.stars = 0;
+            saveState();
+            renderPage(false);
+            showToast('↺ Tüm ünite etkinlikleri başa alındı!');
             break;
           }
           case 'check-pills': {
