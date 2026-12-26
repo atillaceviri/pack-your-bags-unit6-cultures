@@ -1584,18 +1584,44 @@
         return pool.find(function (x) { return /Google|Natural|Samantha|Daniel|Serena|Karen/i.test(x.name); }) || pool[0];
       }
 
-      var readingQueue = false;
-      function stopSpeech() {
-        readingQueue = false;
+      var AUDIO_CLIP_MAP = {"holi is a spring festival. people throw coloured powder and dance in the streets.":"p2_fact_india.mp3","the guelaguetza takes place in oaxaca every july, with traditional dances and music.":"p2_fact_mexico.mp3","chinese new year follows the lunar calendar, so its date changes every year.":"p2_fact_china.mp3","turkish coffee has been on unesco's list of intangible cultural heritage since 2013.":"p2_fact_turkiye.mp3","1. which festival would you like to visit?":"p3_q1.mp3","2. what is your favourite festival food?":"p3_q2.mp3","3. what do people wear for special days in your town?":"p3_q3.mp3","dress":"w_cl_dress.mp3","scarf":"w_cl_scarf.mp3","hat":"w_cl_hat.mp3","shirt":"w_cl_shirt.mp3","skirt":"w_cl_skirt.mp3","trousers":"w_cl_trousers.mp3","shoes":"w_cl_shoes.mp3","jacket":"w_cl_jacket.mp3","embroidery":"w_cl_embroidery.mp3","colourful":"w_cl_colourful.mp3","every year in march, people all over india celebrate holi, the festival of colours.":"p5_s0.mp3","it marks the end of winter and the beginning of spring.":"p5_s1.mp3","on the morning of holi, families and friends meet in the streets.":"p5_s2.mp3","they throw coloured powder at each other and laugh a lot.":"p5_s3.mp3","children usually use water guns, and everybody gets very wet!":"p5_s4.mp3","music plays and people dance together.":"p5_s5.mp3","in the afternoon, they visit their neighbours and eat special food.":"p5_s6.mp3","my aunt makes gujiya, a sweet pastry with milk and nuts, and we drink thandai, a cold drink with spices.":"p5_s7.mp3","holi doesn't last all day, but the memories stay for a long time.":"p5_s8.mp3","for many indians, it is the happiest day of the year because it brings everyone together.":"p5_s9.mp3","every july, the city of oaxaca in mexico has a big festival called guelaguetza.":"p6_s0.mp3","many people from different villages come to the city, and they bring their music, dances and traditions.":"p6_s1.mp3","there are a lot of dancers, and they wear colourful dresses with beautiful flowers.":"p6_s2.mp3","is there any music? yes, there is!":"p6_s3.mp3","there are some bands in every street, and many families sing along.":"p6_s4.mp3","at the market, visitors buy some tlayudas, which are big, crispy tortillas with cheese and beans.":"p6_s5.mp3","they also drink some tejate, a cold drink made from corn and cacao.":"p6_s6.mp3","there isn't much space in the streets because there are so many people.":"p6_s7.mp3","there aren't any quiet places, but nobody minds!":"p6_s8.mp3","how much time do you need to see everything? probably a week!":"p6_s9.mp3","chinese new year, or the spring festival, is in january or february.":"p7_s0.mp3","it is the most important holiday in china, and it lasts for fifteen days.":"p7_s1.mp3","families always clean their houses before the festival because they want to sweep away bad luck.":"p7_s2.mp3","they usually put red decorations on the doors, because red is a lucky colour.":"p7_s3.mp3","on new year's eve, the whole family often eats dinner together, and they sometimes make jiaozi, the chinese dumplings, at home.":"p7_s4.mp3","children always get red envelopes with money from their grandparents.":"p7_s5.mp3","on new year's day, people never sweep the floor, because they don't want to sweep away their good luck!":"p7_s6.mp3","in the streets, there are dragon dances and lanterns.":"p7_s7.mp3","i rarely stay at home during this festival. it is too much fun!":"p7_s8.mp3","today is the first day of eid al-adha, and elif's house is full of people.":"p8_s0.mp3","it is nine o'clock in the morning.":"p8_s1.mp3","elif is wearing a new dress, and her little brother is wearing a new shirt.":"p8_s2.mp3","they are visiting their grandparents in ankara.":"p8_s3.mp3","in the kitchen, grandma is making turkish coffee, and elif's mother is preparing a big table.":"p8_s4.mp3","the children are eating baklava and they are laughing.":"p8_s5.mp3","outside, the neighbours are talking and shaking hands.":"p8_s6.mp3","everybody is saying \"happy eid!\" to each other.":"p8_s7.mp3","elif's uncle is sharing food with a family in need, because sharing is a big part of this festival.":"p8_s8.mp3","at the moment, grandpa is giving the children some pocket money. they are very happy!":"p8_s9.mp3","dear friend, i'm in oaxaca for guelaguetza! people usually dance in the streets and wear colourful dresses. right now, i am eating tlayudas and drinking tejate. wish you were here! love,":"p9_postcard.mp3","she lives in izmir.":"p10_ex0.mp3","do they like baklava?":"p10_ex1.mp3","elif is wearing a new dress.":"p10_ex2.mp3","i am not eating now.":"p10_ex3.mp3","families usually clean their houses.":"p10_ex4.mp3","i never sweep on new year's day.":"p10_ex5.mp3","there is some chocolate.":"p10_ex6.mp3","is there any tea?":"p10_ex7.mp3","how many tortillas?":"p10_ex8.mp3","what are you doing? / come and join us!":"p12_s0.mp3","can i have some...? / how much is it?":"p12_s1.mp3","we always... / we usually...":"p12_s2.mp3","she is wearing... / he is wearing...":"p12_s3.mp3","what is your favourite festival?":"p12_s4.mp3","what do you eat and drink on that day?":"p12_s5.mp3","what do you usually wear?":"p12_s6.mp3","holi festival":"f_in_holi.mp3","gujiya":"f_in_gujiya.mp3","dahi vada":"f_in_dahivada.mp3","kachori":"f_in_kachori.mp3","thandai":"f_in_thandai.mp3","guelaguetza":"f_mx_guelaguetza.mp3","tlayudas":"f_mx_tlayudas.mp3","tejate":"f_mx_tejate.mp3","oaxacan chocolate":"f_mx_choc.mp3","molotes":"f_mx_molotes.mp3","chinese new year":"f_cn_cny.mp3","jiaozi":"f_cn_jiaozi.mp3","chun juan":"f_cn_chunjuan.mp3","tang yuan":"f_cn_tangyuan.mp3","sour duck":"f_cn_sourduck.mp3","eid al-adha":"f_tr_eid.mp3","kavurma":"f_tr_kavurma.mp3","turkish coffee":"f_tr_coffee.mp3","yaprak sarma":"f_tr_sarma.mp3","baklava":"f_tr_baklava.mp3","sweet":"w_t_sweet.mp3","salty":"w_t_salty.mp3","sour":"w_t_sour.mp3","spicy":"w_t_spicy.mp3","crispy":"w_t_crispy.mp3","delicious":"w_t_delicious.mp3","traditional":"w_t_traditional.mp3","hot":"w_t_hot.mp3","cold":"w_t_cold.mp3","stuffed":"w_t_stuffed.mp3","fried":"w_t_fried.mp3","meat":"w_f_meat.mp3","rice":"w_f_rice.mp3","flour":"w_f_flour.mp3","cheese":"w_f_cheese.mp3","yogurt":"w_f_yogurt.mp3","milk":"w_f_milk.mp3","chocolate":"w_f_chocolate.mp3","corn":"w_f_corn.mp3","vegetables":"w_f_vegetables.mp3","nuts":"w_f_nuts.mp3","dessert":"w_f_dessert.mp3","drink":"w_f_drink.mp3","dough":"w_f_dough.mp3","lunch":"w_p_lunch.mp3","chicken":"w_p_chicken.mp3","jam":"w_p_jam.mp3","juice":"w_p_juice.mp3","jelly":"w_p_jelly.mp3","orange":"w_p_orange.mp3","chess":"w_p_chess.mp3","joke":"w_p_joke.mp3","gym":"w_p_gym.mp3","watch":"w_p_watch.mp3","chris chooses cheese and chocolate chips.":"p16_tt1.mp3","jack's juice jumps over the jelly jar.":"p16_tt2.mp3"};
+      var ttsAudio = new Audio();
+      ttsAudio.preload = 'auto';
+      try { ttsAudio.setAttribute('playsinline', ''); ttsAudio.setAttribute('webkit-playsinline', ''); } catch (e) {}
+      var ttsPlayId = 0;
+
+      function normSpeechKey(s) {
+        return String(s || '')
+          .replace(/<[^>]+>/g, '')
+          .replace(/[\u2018\u2019]/g, "'")
+          .replace(/[\u201C\u201D]/g, '"')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLowerCase();
+      }
+
+      function stopActivePlayback() {
+        ttsPlayId++;
+        try {
+          ttsAudio.onended = null;
+          ttsAudio.onerror = null;
+          ttsAudio.pause();
+        } catch (e) {}
         if (window.speechSynthesis) {
           try { window.speechSynthesis.cancel(); } catch (e) {}
         }
+      }
+
+      var readingQueue = false;
+      function stopSpeech() {
+        readingQueue = false;
+        stopActivePlayback();
         document.querySelectorAll('.read-sent.speaking').forEach(function (el) { el.classList.remove('speaking'); });
       }
 
-      function speakText(text, opts, onEnd) {
+      function browserSpeakFallback(text, opts, onEnd) {
         if (!window.speechSynthesis) {
-          showToast('Bu tarayıcı sesli okumayı desteklemiyor.');
+          if (onEnd) onEnd();
           return;
         }
         opts = opts || {};
@@ -1608,7 +1634,41 @@
         var v = pickVoice(opts.gender);
         if (v) u.voice = v;
         if (onEnd) u.onend = onEnd;
-        try { window.speechSynthesis.speak(u); } catch (e) {}
+        try { window.speechSynthesis.speak(u); } catch (e) { if (onEnd) onEnd(); }
+      }
+
+      function speakText(text, opts, onEnd) {
+        opts = opts || {};
+        stopActivePlayback();
+        var key = normSpeechKey(text);
+        var clip = AUDIO_CLIP_MAP[key];
+        if (clip) {
+          var myId = ++ttsPlayId;
+          var baseRate = opts.rate || (SPEEDS[state.speedIdx] ? SPEEDS[state.speedIdx].val : 0.9);
+          var pbRate = Math.max(0.68, Math.min(1.3, baseRate / 0.9));
+          ttsAudio.src = 'audio/tts/' + clip;
+          ttsAudio.volume = opts.volume !== undefined ? opts.volume : 1;
+          ttsAudio.playbackRate = pbRate;
+          try {
+            ttsAudio.preservesPitch = true;
+            ttsAudio.webkitPreservesPitch = true;
+            ttsAudio.mozPreservesPitch = true;
+          } catch (e) {}
+          ttsAudio.onended = function () {
+            if (myId === ttsPlayId && onEnd) onEnd();
+          };
+          ttsAudio.onerror = function () {
+            if (myId === ttsPlayId) browserSpeakFallback(text, opts, onEnd);
+          };
+          var pr = ttsAudio.play();
+          if (pr && pr.catch) {
+            pr.catch(function () {
+              if (myId === ttsPlayId) browserSpeakFallback(text, opts, onEnd);
+            });
+          }
+          return;
+        }
+        browserSpeakFallback(text, opts, onEnd);
       }
 
       function readPassage(passageId) {
